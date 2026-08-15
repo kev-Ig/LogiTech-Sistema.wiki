@@ -97,3 +97,341 @@ Impacto: Alto.
 Consecuencia: implementación de funcionalidades o interfaces poco adecuadas para las operaciones de Bodega, Ventas o Gerencia.
 Mitigación mediante RAD: incorporar representantes de los distintos perfiles durante las pruebas de los prototipos, utilizando su retroalimentación para realizar ajustes durante el proceso de desarrollo.
 
+FASE II: Levantamiento de Requerimientos y Evaluación Comercial (Clase 2) 
+
+La presente fase tiene como finalidad delimitar los requerimientos principales del nuevo sistema de LogiTech Solutions S.A., establecer las restricciones que deben considerarse durante su diseño y evaluar las alternativas de adquisición de un sistema comercial o desarrollo de una solución propia. 
+
+A partir de los requerimientos identificados se realiza una comparación entre ambas alternativas, considerando aspectos técnicos, económicos y operacionales, con el objetivo de seleccionar la opción que presente una mayor conveniencia para la empresa. 
+
+ 
+
+2. Categorización y Priorización de Requerimientos 
+
+Los requerimientos fueron identificados a partir del Anexo de Requerimientos de LogiTech Solutions y clasificados según su nivel de importancia operacional. 
+
+Se utilizan las categorías Critical, Important y Nice-to-have para diferenciar las funcionalidades indispensables de aquellas que pueden ser incorporadas con menor prioridad. 
+
+2.1 Requerimientos Mandatorios — Critical 
+
+Los requerimientos mandatorios corresponden a funcionalidades necesarias para realizar correctamente los procesos principales de LogiTech. La ausencia de alguno de ellos puede afectar directamente la operación del sistema. 
+
+RF-01. Validación de stock y límite de crédito 
+
+Categoría: Critical. 
+
+Descripción: El sistema debe verificar automáticamente la disponibilidad de stock y el límite de crédito disponible del cliente antes de aprobar y generar una Orden de Venta. 
+
+Justificación: Evita la generación de ventas sin disponibilidad real de productos y reduce el riesgo de aprobar operaciones que excedan el crédito autorizado del cliente. 
+
+RF-02. Generación de Orden de Venta y reserva de stock 
+
+Categoría: Critical. 
+
+Descripción: Una vez aprobada la operación, el sistema debe generar la Orden de Venta correspondiente y modificar el stock requerido al estado de reservado. 
+
+Justificación: Permite asegurar la disponibilidad de los productos asociados a una venta previamente aprobada y evita que las mismas unidades sean comprometidas en otras operaciones. 
+
+RF-03. Picking y actualización de inventario 
+
+Categoría: Critical. 
+
+Descripción: El sistema debe permitir al Operario de Bodega realizar el picking mediante el escaneo de los productos asociados a una Orden de Venta. Una vez confirmado el proceso, el stock debe cambiar desde el estado reservado a descontado. 
+
+Justificación: Permite mantener actualizado el inventario durante la preparación de pedidos y mejora la trazabilidad de los productos retirados físicamente desde Bodega. 
+
+RF-04. Gestión de despacho y facturación 
+
+Categoría: Critical. 
+
+Descripción: El sistema debe generar la Guía de Despacho, registrar el transportista asociado y permitir actualizar el pedido al estado de entregado. Una vez confirmada la entrega, se debe iniciar el proceso de facturación correspondiente. 
+
+Justificación: Permite controlar el proceso completo desde la preparación del pedido hasta su entrega y posterior facturación. 
+
+RF-05. Gestión centralizada de clientes 
+
+Categoría: Critical. 
+
+Descripción: El sistema debe mantener la información de los clientes en un registro centralizado, utilizando el RUT como dato validado y evitando duplicidad de registros. 
+
+Justificación: La situación actual presenta clientes duplicados y problemas de trazabilidad relacionados con los límites de crédito. La centralización de los datos permite utilizar información consistente durante las operaciones de venta. 
+
+RF-06. Gestión centralizada del catálogo de productos 
+
+Categoría: Critical. 
+
+Descripción: El sistema debe mantener un catálogo centralizado de productos utilizando un SKU único para identificar cada producto. 
+
+Justificación: El control correcto del inventario requiere que cada producto pueda ser identificado de forma única y utilizado consistentemente durante los procesos de venta, reserva, picking y despacho. 
+
+ 
+
+ 
+
+2.2 Requerimientos Esenciales — Important 
+
+Los requerimientos esenciales corresponden a funcionalidades relevantes para mejorar la operación y facilitar el trabajo de los usuarios, pero cuya ausencia temporal no necesariamente impide la ejecución completa del proceso principal. 
+
+RF-07. Alertas a Bodega 
+
+Categoría: Important. 
+
+Descripción: El sistema debe informar a Bodega cuando una nueva Orden de Venta haya sido aprobada y se encuentre disponible para preparación. 
+
+Justificación: Facilita la coordinación entre Ventas y Bodega y permite iniciar oportunamente el proceso de preparación del pedido. 
+
+RF-08. Alertas de stock mínimo 
+
+Categoría: Important. 
+
+Descripción: El sistema debe permitir identificar productos cuyo inventario alcance el nivel mínimo de stock establecido. 
+
+Justificación: Facilita la detección anticipada de productos que requieren reposición y disminuye el riesgo de quiebres de inventario. 
+
+RF-09. Dashboard gerencial 
+
+Categoría: Important. 
+
+Descripción: El sistema debe entregar a Gerencia un panel de información que permita visualizar ventas diarias, productos con stock crítico y situación de crédito de los clientes. 
+
+Justificación: La empresa actualmente no dispone de información en tiempo real para apoyar la toma de decisiones, por lo que esta funcionalidad permite centralizar los principales indicadores requeridos por Gerencia. 
+
+RF-10. Exportación de información a PDF 
+
+Categoría: Important. 
+
+Descripción: El sistema debe permitir a Gerencia exportar reportes y resultados en formato PDF. 
+
+Justificación: Facilita la distribución y presentación de la información generada por el sistema. 
+
+ 
+
+2.3 Requerimientos Deseados — Nice-to-have 
+
+Los requerimientos deseados corresponden a funcionalidades que pueden proporcionar valor adicional, pero no son necesarias para el funcionamiento inicial del sistema. 
+
+RF-11. Análisis predictivo de información 
+
+Categoría: Nice-to-have. 
+
+Descripción: Incorporación futura de herramientas que permitan analizar tendencias de ventas y comportamiento del inventario. 
+
+Justificación: Puede apoyar decisiones estratégicas a partir del análisis histórico de los datos una vez que el nuevo sistema cuente con información suficiente y confiable. 
+
+Observación: Esta funcionalidad corresponde a una mejora propuesta y no a un requerimiento obligatorio establecido actualmente por LogiTech. 
+
+RF-12. Reportería analítica avanzada 
+
+Categoría: Nice-to-have. 
+
+Descripción: Incorporación futura de reportes analíticos adicionales a los indicadores operacionales requeridos inicialmente. 
+
+Justificación: Puede ampliar las capacidades de análisis de Gerencia sin afectar el funcionamiento de los procesos principales. 
+
+Observación: Esta funcionalidad corresponde a una mejora propuesta para futuras etapas del sistema. 
+
+ 
+
+2.4 Restricciones del Proyecto 
+
+Además de los requerimientos funcionales, el sistema deberá respetar las restricciones técnicas y operacionales definidas para LogiTech. 
+
+RP-01. Arquitectura Web/Cloud 
+
+El sistema debe utilizar una arquitectura Cliente/Servidor basada en un entorno Web sobre infraestructura Cloud. 
+
+Esta condición permite el acceso desde los diferentes dispositivos utilizados por los trabajadores, incluyendo usuarios que se encuentren fuera de las instalaciones de la empresa. 
+
+RP-02. Concurrencia 
+
+La base de datos debe soportar al menos 50 operaciones simultáneas sin generar bloqueos de lectura. 
+
+Esta restricción debe considerarse durante la selección y evaluación técnica de la solución comercial. 
+
+RP-03. Control de acceso basado en roles 
+
+El acceso al sistema debe utilizar autenticación y autorización basada en roles (RBAC), considerando los distintos permisos requeridos por Bodega, Ventas y Gerencia. 
+
+RP-04. Auditoría de inventario 
+
+Todo cambio realizado sobre el inventario debe registrar como mínimo el usuario responsable y la fecha y hora en que se realizó la operación. 
+
+Esta condición permite mantener trazabilidad sobre las modificaciones del stock. 
+
+RP-05. Entorno de operación de Bodega 
+
+Los Operarios de Bodega utilizarán tablets robustas de 8 pulgadas y lectores de códigos de barras Bluetooth. 
+
+La solución seleccionada debe ser compatible con este entorno de trabajo. 
+
+ 
+
+3. Matriz Trade-Off: Adquisición Comercial (Off-The-Shelf) vs. Desarrollo In-House 
+
+Para determinar la alternativa más conveniente para LogiTech Solutions se comparan dos posibilidades: 
+
+Adquisición de una solución ERP/CRM comercial. 
+
+Desarrollo de una solución propia In-House. 
+
+La evaluación considera los cinco criterios definidos para el proyecto: Costo Total de Propiedad, Ajuste Funcional, Flexibilidad y Escalabilidad, Soporte y Viabilidad, y Tiempo de Puesta en Marcha. 
+
+Para facilitar la comparación se utiliza una escala de evaluación de 1 a 5: 
+
+1: Muy desfavorable. 
+
+2: Desfavorable. 
+
+3: Aceptable. 
+
+4: Favorable. 
+
+5: Muy favorable. 
+
+Las ponderaciones utilizadas corresponden a una valoración propuesta por el equipo de acuerdo con las necesidades actuales de LogiTech. 
+
+ 
+
+3.1 Costo Total de Propiedad (TCO) 
+
+Ponderación: 20%. 
+
+Sistema Comercial — Evaluación: 3/5 
+
+La adquisición de un sistema comercial implica costos asociados al licenciamiento, implementación, configuración, capacitación, soporte y posibles integraciones. 
+
+Su ventaja consiste en que gran parte de la solución ya se encuentra desarrollada, evitando asumir internamente todo el costo de construcción y mantenimiento del software. 
+
+El costo definitivo deberá ser determinado posteriormente mediante cotizaciones de proveedores. 
+
+Desarrollo In-House — Evaluación: 2/5 
+
+El desarrollo propio requiere considerar análisis, diseño, programación, pruebas, infraestructura, capacitación y mantenimiento permanente de la solución. 
+
+Además, LogiTech deberá disponer de personal especializado o contratar servicios externos durante el ciclo de vida del sistema. 
+
+No es posible determinar un valor monetario definitivo para ninguna alternativa debido a que el caso no establece presupuesto ni cotizaciones. 
+
+ 
+
+3.2 Ajuste Funcional 
+
+Ponderación: 25%. 
+
+Sistema Comercial — Evaluación: 4/5 
+
+Una solución ERP/CRM puede incorporar funcionalidades previamente desarrolladas para ventas, clientes, inventario, despacho y reportería. 
+
+Sin embargo, el nivel exacto de cobertura dependerá del producto finalmente evaluado. 
+
+Por esta razón, antes de seleccionar un proveedor deberá comprobarse que la solución cubra todos los requerimientos clasificados como Critical o que estos puedan resolverse mediante configuración o integración. 
+
+No se establece actualmente un porcentaje de cobertura debido a que todavía no se ha seleccionado ni evaluado un producto específico. 
+
+Desarrollo In-House — Evaluación: 5/5 
+
+Una solución desarrollada a medida presenta un alto potencial de ajuste funcional, debido a que puede diseñarse directamente sobre los procesos y reglas de negocio de LogiTech. 
+
+Su principal desventaja corresponde al mayor esfuerzo necesario para diseñar, construir, probar y mantener cada funcionalidad. 
+
+ 
+
+3.3 Flexibilidad y Escalabilidad 
+
+Ponderación: 15%. 
+
+Sistema Comercial — Evaluación: 3/5 
+
+La flexibilidad dependerá de las posibilidades de configuración, módulos disponibles y mecanismos de integración que entregue el producto seleccionado. 
+
+Los cambios futuros también pueden quedar condicionados por las capacidades y decisiones del proveedor. 
+
+Desarrollo In-House — Evaluación: 5/5 
+
+El desarrollo propio entrega un mayor nivel de control sobre la arquitectura y permite adaptar directamente el software a nuevas necesidades de la empresa. 
+
+Sin embargo, cada modificación deberá ser diseñada, desarrollada, probada y mantenida por el equipo responsable de la solución. 
+
+ 
+
+3.4 Viabilidad y Soporte del Proveedor 
+
+Ponderación: 15%. 
+
+Sistema Comercial — Evaluación: 4/5 
+
+Una solución comercial puede disponer de soporte especializado, actualizaciones y acuerdos de nivel de servicio proporcionados por el proveedor. 
+
+La evaluación definitiva deberá considerar la estabilidad del proveedor, condiciones de soporte, tiempos de respuesta, continuidad del producto y condiciones contractuales. 
+
+Desarrollo In-House — Evaluación: 3/5 
+
+En una solución propia, la continuidad depende principalmente de la disponibilidad y capacidades del equipo responsable del desarrollo. 
+
+LogiTech deberá disponer de personal interno especializado o mantener contratos externos de soporte para asegurar el funcionamiento y evolución del sistema. 
+
+ 
+
+3.5 Tiempo de Puesta en Marcha 
+
+Ponderación: 25%. 
+
+Sistema Comercial — Evaluación: 5/5 
+
+Una solución comercial presenta una ventaja debido a que gran parte de sus funcionalidades ya se encuentran desarrolladas. 
+
+El trabajo se concentra principalmente en evaluación, configuración, integración, migración de información, pruebas y capacitación. 
+
+Desarrollo In-House — Evaluación: 2/5 
+
+El desarrollo propio requiere completar el proceso de análisis, diseño, construcción, pruebas e implementación antes de disponer de una solución suficientemente estable. 
+
+Debido al crecimiento experimentado por LogiTech y a los problemas operacionales actuales, el tiempo necesario para disponer de una solución constituye un criterio de alta importancia. 
+
+ 
+
+3.6 Resultado de la evaluación 
+
+Aplicando las ponderaciones definidas se obtienen los siguientes resultados: 
+
+Sistema Comercial 
+
+TCO: 3 × 20% = 0,60. 
+
+Ajuste funcional: 4 × 25% = 1,00. 
+
+Flexibilidad y escalabilidad: 3 × 15% = 0,45. 
+
+Soporte y viabilidad: 4 × 15% = 0,60. 
+
+Tiempo de puesta en marcha: 5 × 25% = 1,25. 
+
+Resultado total: 3,90 / 5. 
+
+Desarrollo In-House 
+
+TCO: 2 × 20% = 0,40. 
+
+Ajuste funcional: 5 × 25% = 1,25. 
+
+Flexibilidad y escalabilidad: 5 × 15% = 0,75. 
+
+Soporte y viabilidad: 3 × 15% = 0,45. 
+
+Tiempo de puesta en marcha: 2 × 25% = 0,50. 
+
+Resultado total: 3,35 / 5. 
+
+ 
+
+3.7 Alternativa recomendada 
+
+De acuerdo con el análisis realizado, se selecciona la adquisición de un sistema comercial ERP/CRM configurable como alternativa para LogiTech Solutions S.A. 
+
+La decisión se fundamenta principalmente en la necesidad de disponer de una solución en un menor tiempo, reducir la carga asociada al desarrollo completo de un sistema desde cero y contar con funcionalidades empresariales previamente implementadas y mantenidas. 
+
+Esta decisión también responde al crecimiento del 300% experimentado por LogiTech y a los problemas operacionales existentes, debido a que la empresa requiere mejorar sus procesos actuales sin asumir los tiempos y riesgos asociados a la construcción completa de una plataforma propia. 
+
+El desarrollo In-House presenta ventajas importantes en ajuste funcional y flexibilidad; sin embargo, requiere un mayor esfuerzo de construcción y mantenimiento interno. 
+
+La adquisición de un sistema comercial no implica seleccionar inmediatamente un producto determinado. La solución definitiva deberá ser evaluada de acuerdo con los requerimientos Critical definidos para LogiTech, sus posibilidades de integración, condiciones de soporte y costo total de propiedad. 
+
