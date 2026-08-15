@@ -561,7 +561,7 @@ Durante la operación del sistema se mantendrá registro del desempeño del prov
 
 La evaluación periódica permite verificar que el proveedor mantenga la capacidad técnica y operativa necesaria para dar continuidad a la solución.
 
-** FASE III: Arquitectura, Modelado de Datos y Especificaciones Técnicas **
+**FASE III: Arquitectura, Modelado de Datos y Especificaciones Técnicas**
 
 Para la solución propuesta para LogiTech Solutions S.A. se plantea una arquitectura Cliente/Servidor basada en un entorno Web/Cloud y organizada mediante una arquitectura lógica de tres capas: Presentación, Lógica de Negocio y Datos. 
 
