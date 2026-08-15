@@ -709,14 +709,14 @@ El acceso al sistema deberá realizarse mediante autenticación de usuarios y un
 
 Se consideran inicialmente tres roles principales: **Operario de Bodega, Ejecutivo de Ventas y Gerencia General.**
 
-Funcionalidad: Visualizar órdenes pendientes - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
-Funcionalidad: Realizar picking y actualizar inventario - Bodega (SÍ) Ventas (NO) Gerencia (NO)
-Funcionalidad: Registrar y consultar clientes - Bodega (NO) Ventas (SÍ) Gerencia (NO)
-Funcionalidad: Crear cotizaciones y órdenes de venta - Bodega (NO) Ventas (SÍ) Gerencia (NO)
-Funcionalidad: Consultar disponibilidad de stock - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
-Funcionalidad: Consultar límite de crédito - Bodega (NO) Ventas (SÍ) Gerencia (SÍ)
-Funcionalidad: Visualizar dashboard e indicadores - Bodega (NO) Ventas (NO) Gerencia (SÍ)
-Funcionalidad: Exportar reportes a PDF - Bodega (NO) Ventas (NO) Gerencia (SÍ)
+- Funcionalidad: Visualizar órdenes pendientes - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
+- Funcionalidad: Realizar picking y actualizar inventario - Bodega (SÍ) Ventas (NO) Gerencia (NO)
+- Funcionalidad: Registrar y consultar clientes - Bodega (NO) Ventas (SÍ) Gerencia (NO)
+- Funcionalidad: Crear cotizaciones y órdenes de venta - Bodega (NO) Ventas (SÍ) Gerencia (NO)
+- Funcionalidad: Consultar disponibilidad de stock - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
+- Funcionalidad: Consultar límite de crédito - Bodega (NO) Ventas (SÍ) Gerencia (SÍ)
+- Funcionalidad: Visualizar dashboard e indicadores - Bodega (NO) Ventas (NO) Gerencia (SÍ)
+- Funcionalidad: Exportar reportes a PDF - Bodega (NO) Ventas (NO) Gerencia (SÍ)
 
 La asignación de permisos busca aplicar el principio de acceso según responsabilidad, evitando que un usuario pueda ejecutar operaciones que no corresponden a su función dentro de la organización. 
 
