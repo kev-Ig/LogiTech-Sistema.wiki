@@ -97,175 +97,163 @@ Impacto: Alto.
 Consecuencia: implementación de funcionalidades o interfaces poco adecuadas para las operaciones de Bodega, Ventas o Gerencia.
 Mitigación mediante RAD: incorporar representantes de los distintos perfiles durante las pruebas de los prototipos, utilizando su retroalimentación para realizar ajustes durante el proceso de desarrollo.
 
-FASE II: Levantamiento de Requerimientos y Evaluación Comercial (Clase 2) 
+**FASE II: Levantamiento de Requerimientos y Evaluación Comercial** 
 
 La presente fase tiene como finalidad delimitar los requerimientos principales del nuevo sistema de LogiTech Solutions S.A., establecer las restricciones que deben considerarse durante su diseño y evaluar las alternativas de adquisición de un sistema comercial o desarrollo de una solución propia. 
 
 A partir de los requerimientos identificados se realiza una comparación entre ambas alternativas, considerando aspectos técnicos, económicos y operacionales, con el objetivo de seleccionar la opción que presente una mayor conveniencia para la empresa. 
 
- 
-
-2. Categorización y Priorización de Requerimientos 
+2. **Categorización y Priorización de Requerimientos** 
 
 Los requerimientos fueron identificados a partir del Anexo de Requerimientos de LogiTech Solutions y clasificados según su nivel de importancia operacional. 
 
 Se utilizan las categorías Critical, Important y Nice-to-have para diferenciar las funcionalidades indispensables de aquellas que pueden ser incorporadas con menor prioridad. 
 
-2.1 Requerimientos Mandatorios — Critical 
+2.1 **Requerimientos Mandatorios — Critical **
 
 Los requerimientos mandatorios corresponden a funcionalidades necesarias para realizar correctamente los procesos principales de LogiTech. La ausencia de alguno de ellos puede afectar directamente la operación del sistema. 
 
-RF-01. Validación de stock y límite de crédito 
+**RF-01. Validación de stock y límite de crédito** 
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: El sistema debe verificar automáticamente la disponibilidad de stock y el límite de crédito disponible del cliente antes de aprobar y generar una Orden de Venta. 
+**Descripción**: El sistema debe verificar automáticamente la disponibilidad de stock y el límite de crédito disponible del cliente antes de aprobar y generar una Orden de Venta. 
 
-Justificación: Evita la generación de ventas sin disponibilidad real de productos y reduce el riesgo de aprobar operaciones que excedan el crédito autorizado del cliente. 
+**Justificación**: Evita la generación de ventas sin disponibilidad real de productos y reduce el riesgo de aprobar operaciones que excedan el crédito autorizado del cliente. 
 
-RF-02. Generación de Orden de Venta y reserva de stock 
+**RF-02. Generación de Orden de Venta y reserva de stock** 
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: Una vez aprobada la operación, el sistema debe generar la Orden de Venta correspondiente y modificar el stock requerido al estado de reservado. 
+**Descripción**: Una vez aprobada la operación, el sistema debe generar la Orden de Venta correspondiente y modificar el stock requerido al estado de reservado. 
 
-Justificación: Permite asegurar la disponibilidad de los productos asociados a una venta previamente aprobada y evita que las mismas unidades sean comprometidas en otras operaciones. 
+**Justificación**: Permite asegurar la disponibilidad de los productos asociados a una venta previamente aprobada y evita que las mismas unidades sean comprometidas en otras operaciones. 
 
-RF-03. Picking y actualización de inventario 
+**RF-03. Picking y actualización de inventario** 
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: El sistema debe permitir al Operario de Bodega realizar el picking mediante el escaneo de los productos asociados a una Orden de Venta. Una vez confirmado el proceso, el stock debe cambiar desde el estado reservado a descontado. 
+**Descripción**: El sistema debe permitir al Operario de Bodega realizar el picking mediante el escaneo de los productos asociados a una Orden de Venta. Una vez confirmado el proceso, el stock debe cambiar desde el estado reservado a descontado. 
 
-Justificación: Permite mantener actualizado el inventario durante la preparación de pedidos y mejora la trazabilidad de los productos retirados físicamente desde Bodega. 
+**Justificación**: Permite mantener actualizado el inventario durante la preparación de pedidos y mejora la trazabilidad de los productos retirados físicamente desde Bodega. 
 
-RF-04. Gestión de despacho y facturación 
+**RF-04. Gestión de despacho y facturación** 
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: El sistema debe generar la Guía de Despacho, registrar el transportista asociado y permitir actualizar el pedido al estado de entregado. Una vez confirmada la entrega, se debe iniciar el proceso de facturación correspondiente. 
+**Descripción**: El sistema debe generar la Guía de Despacho, registrar el transportista asociado y permitir actualizar el pedido al estado de entregado. Una vez confirmada la entrega, se debe iniciar el proceso de facturación correspondiente. 
 
-Justificación: Permite controlar el proceso completo desde la preparación del pedido hasta su entrega y posterior facturación. 
+**Justificación**: Permite controlar el proceso completo desde la preparación del pedido hasta su entrega y posterior facturación. 
 
-RF-05. Gestión centralizada de clientes 
+**RF-05. Gestión centralizada de clientes** 
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: El sistema debe mantener la información de los clientes en un registro centralizado, utilizando el RUT como dato validado y evitando duplicidad de registros. 
+**Descripción**: El sistema debe mantener la información de los clientes en un registro centralizado, utilizando el RUT como dato validado y evitando duplicidad de registros. 
 
-Justificación: La situación actual presenta clientes duplicados y problemas de trazabilidad relacionados con los límites de crédito. La centralización de los datos permite utilizar información consistente durante las operaciones de venta. 
+**Justificación**: La situación actual presenta clientes duplicados y problemas de trazabilidad relacionados con los límites de crédito. La centralización de los datos permite utilizar información consistente durante las operaciones de venta. 
 
-RF-06. Gestión centralizada del catálogo de productos 
+**RF-06. Gestión centralizada del catálogo de productos **
 
-Categoría: Critical. 
+**Categoría: Critical.** 
 
-Descripción: El sistema debe mantener un catálogo centralizado de productos utilizando un SKU único para identificar cada producto. 
+**Descripción**: El sistema debe mantener un catálogo centralizado de productos utilizando un SKU único para identificar cada producto. 
 
-Justificación: El control correcto del inventario requiere que cada producto pueda ser identificado de forma única y utilizado consistentemente durante los procesos de venta, reserva, picking y despacho. 
+**Justificación**: El control correcto del inventario requiere que cada producto pueda ser identificado de forma única y utilizado consistentemente durante los procesos de venta, reserva, picking y despacho. 
 
- 
-
- 
-
-2.2 Requerimientos Esenciales — Important 
+**2.2 Requerimientos Esenciales — Important** 
 
 Los requerimientos esenciales corresponden a funcionalidades relevantes para mejorar la operación y facilitar el trabajo de los usuarios, pero cuya ausencia temporal no necesariamente impide la ejecución completa del proceso principal. 
 
-RF-07. Alertas a Bodega 
+**RF-07. Alertas a Bodega **
 
-Categoría: Important. 
+**Categoría: Important.** 
 
-Descripción: El sistema debe informar a Bodega cuando una nueva Orden de Venta haya sido aprobada y se encuentre disponible para preparación. 
+**Descripción:** El sistema debe informar a Bodega cuando una nueva Orden de Venta haya sido aprobada y se encuentre disponible para preparación. 
 
-Justificación: Facilita la coordinación entre Ventas y Bodega y permite iniciar oportunamente el proceso de preparación del pedido. 
+**Justificación:** Facilita la coordinación entre Ventas y Bodega y permite iniciar oportunamente el proceso de preparación del pedido. 
 
-RF-08. Alertas de stock mínimo 
+**RF-08. Alertas de stock mínimo **
 
-Categoría: Important. 
+**Categoría: Important.** 
 
-Descripción: El sistema debe permitir identificar productos cuyo inventario alcance el nivel mínimo de stock establecido. 
+**Descripción:** El sistema debe permitir identificar productos cuyo inventario alcance el nivel mínimo de stock establecido. 
 
-Justificación: Facilita la detección anticipada de productos que requieren reposición y disminuye el riesgo de quiebres de inventario. 
+**Justificación:** Facilita la detección anticipada de productos que requieren reposición y disminuye el riesgo de quiebres de inventario. 
 
-RF-09. Dashboard gerencial 
+**RF-09. Dashboard gerencial** 
 
-Categoría: Important. 
+**Categoría: Important.** 
 
-Descripción: El sistema debe entregar a Gerencia un panel de información que permita visualizar ventas diarias, productos con stock crítico y situación de crédito de los clientes. 
+**Descripción:** El sistema debe entregar a Gerencia un panel de información que permita visualizar ventas diarias, productos con stock crítico y situación de crédito de los clientes. 
 
-Justificación: La empresa actualmente no dispone de información en tiempo real para apoyar la toma de decisiones, por lo que esta funcionalidad permite centralizar los principales indicadores requeridos por Gerencia. 
+**Justificación:** La empresa actualmente no dispone de información en tiempo real para apoyar la toma de decisiones, por lo que esta funcionalidad permite centralizar los principales indicadores requeridos por Gerencia. 
 
-RF-10. Exportación de información a PDF 
+**RF-10. Exportación de información a PDF **
 
-Categoría: Important. 
+**Categoría: Important.** 
 
-Descripción: El sistema debe permitir a Gerencia exportar reportes y resultados en formato PDF. 
+**Descripción:** El sistema debe permitir a Gerencia exportar reportes y resultados en formato PDF. 
 
-Justificación: Facilita la distribución y presentación de la información generada por el sistema. 
+**Justificación:** Facilita la distribución y presentación de la información generada por el sistema. 
 
- 
-
-2.3 Requerimientos Deseados — Nice-to-have 
+**2.3 Requerimientos Deseados — Nice-to-have **
 
 Los requerimientos deseados corresponden a funcionalidades que pueden proporcionar valor adicional, pero no son necesarias para el funcionamiento inicial del sistema. 
 
-RF-11. Análisis predictivo de información 
+**RF-11. Análisis predictivo de información** 
 
-Categoría: Nice-to-have. 
+**Categoría: Nice-to-have.** 
 
-Descripción: Incorporación futura de herramientas que permitan analizar tendencias de ventas y comportamiento del inventario. 
+**Descripción:** Incorporación futura de herramientas que permitan analizar tendencias de ventas y comportamiento del inventario. 
 
-Justificación: Puede apoyar decisiones estratégicas a partir del análisis histórico de los datos una vez que el nuevo sistema cuente con información suficiente y confiable. 
+**Justificación:** Puede apoyar decisiones estratégicas a partir del análisis histórico de los datos una vez que el nuevo sistema cuente con información suficiente y confiable. 
 
-Observación: Esta funcionalidad corresponde a una mejora propuesta y no a un requerimiento obligatorio establecido actualmente por LogiTech. 
+**Observación:** Esta funcionalidad corresponde a una mejora propuesta y no a un requerimiento obligatorio establecido actualmente por LogiTech. 
 
-RF-12. Reportería analítica avanzada 
+**RF-12. Reportería analítica avanzada **
 
-Categoría: Nice-to-have. 
+**Categoría: Nice-to-have.** 
 
-Descripción: Incorporación futura de reportes analíticos adicionales a los indicadores operacionales requeridos inicialmente. 
+**Descripción:** Incorporación futura de reportes analíticos adicionales a los indicadores operacionales requeridos inicialmente. 
 
-Justificación: Puede ampliar las capacidades de análisis de Gerencia sin afectar el funcionamiento de los procesos principales. 
+**Justificación:** Puede ampliar las capacidades de análisis de Gerencia sin afectar el funcionamiento de los procesos principales. 
 
-Observación: Esta funcionalidad corresponde a una mejora propuesta para futuras etapas del sistema. 
+**Observación:** Esta funcionalidad corresponde a una mejora propuesta para futuras etapas del sistema. 
 
- 
-
-2.4 Restricciones del Proyecto 
+**2.4 Restricciones del Proyecto **
 
 Además de los requerimientos funcionales, el sistema deberá respetar las restricciones técnicas y operacionales definidas para LogiTech. 
 
-RP-01. Arquitectura Web/Cloud 
+**RP-01. Arquitectura Web/Cloud** 
 
 El sistema debe utilizar una arquitectura Cliente/Servidor basada en un entorno Web sobre infraestructura Cloud. 
 
 Esta condición permite el acceso desde los diferentes dispositivos utilizados por los trabajadores, incluyendo usuarios que se encuentren fuera de las instalaciones de la empresa. 
 
-RP-02. Concurrencia 
+**RP-02. Concurrencia **
 
 La base de datos debe soportar al menos 50 operaciones simultáneas sin generar bloqueos de lectura. 
 
 Esta restricción debe considerarse durante la selección y evaluación técnica de la solución comercial. 
 
-RP-03. Control de acceso basado en roles 
+**RP-03. Control de acceso basado en roles** 
 
 El acceso al sistema debe utilizar autenticación y autorización basada en roles (RBAC), considerando los distintos permisos requeridos por Bodega, Ventas y Gerencia. 
 
-RP-04. Auditoría de inventario 
+**RP-04. Auditoría de inventario** 
 
 Todo cambio realizado sobre el inventario debe registrar como mínimo el usuario responsable y la fecha y hora en que se realizó la operación. 
 
 Esta condición permite mantener trazabilidad sobre las modificaciones del stock. 
 
-RP-05. Entorno de operación de Bodega 
+**RP-05. Entorno de operación de Bodega** 
 
 Los Operarios de Bodega utilizarán tablets robustas de 8 pulgadas y lectores de códigos de barras Bluetooth. 
 
 La solución seleccionada debe ser compatible con este entorno de trabajo. 
 
- 
-
-3. Matriz Trade-Off: Adquisición Comercial (Off-The-Shelf) vs. Desarrollo In-House 
+**3. Matriz Trade-Off: Adquisición Comercial (Off-The-Shelf) vs. Desarrollo In-House** 
 
 Para determinar la alternativa más conveniente para LogiTech Solutions se comparan dos posibilidades: 
 
@@ -289,9 +277,7 @@ Para facilitar la comparación se utiliza una escala de evaluación de 1 a 5:
 
 Las ponderaciones utilizadas corresponden a una valoración propuesta por el equipo de acuerdo con las necesidades actuales de LogiTech. 
 
- 
-
-3.1 Costo Total de Propiedad (TCO) 
+**3.1 Costo Total de Propiedad (TCO) **
 
 Ponderación: 20%. 
 
@@ -311,9 +297,7 @@ Además, LogiTech deberá disponer de personal especializado o contratar servici
 
 No es posible determinar un valor monetario definitivo para ninguna alternativa debido a que el caso no establece presupuesto ni cotizaciones. 
 
- 
-
-3.2 Ajuste Funcional 
+**3.2 Ajuste Funcional **
 
 Ponderación: 25%. 
 
@@ -333,9 +317,7 @@ Una solución desarrollada a medida presenta un alto potencial de ajuste funcion
 
 Su principal desventaja corresponde al mayor esfuerzo necesario para diseñar, construir, probar y mantener cada funcionalidad. 
 
- 
-
-3.3 Flexibilidad y Escalabilidad 
+**3.3 Flexibilidad y Escalabilidad **
 
 Ponderación: 15%. 
 
@@ -351,9 +333,7 @@ El desarrollo propio entrega un mayor nivel de control sobre la arquitectura y p
 
 Sin embargo, cada modificación deberá ser diseñada, desarrollada, probada y mantenida por el equipo responsable de la solución. 
 
- 
-
-3.4 Viabilidad y Soporte del Proveedor 
+**3.4 Viabilidad y Soporte del Proveedor **
 
 Ponderación: 15%. 
 
@@ -369,9 +349,7 @@ En una solución propia, la continuidad depende principalmente de la disponibili
 
 LogiTech deberá disponer de personal interno especializado o mantener contratos externos de soporte para asegurar el funcionamiento y evolución del sistema. 
 
- 
-
-3.5 Tiempo de Puesta en Marcha 
+**3.5 Tiempo de Puesta en Marcha **
 
 Ponderación: 25%. 
 
@@ -387,9 +365,7 @@ El desarrollo propio requiere completar el proceso de análisis, diseño, constr
 
 Debido al crecimiento experimentado por LogiTech y a los problemas operacionales actuales, el tiempo necesario para disponer de una solución constituye un criterio de alta importancia. 
 
- 
-
-3.6 Resultado de la evaluación 
+**3.6 Resultado de la evaluación **
 
 Aplicando las ponderaciones definidas se obtienen los siguientes resultados: 
 
@@ -423,7 +399,7 @@ Resultado total: 3,35 / 5.
 
  
 
-3.7 Alternativa recomendada 
+**3.7 Alternativa recomendada** 
 
 De acuerdo con el análisis realizado, se selecciona la adquisición de un sistema comercial ERP/CRM configurable como alternativa para LogiTech Solutions S.A. 
 
@@ -435,3 +411,166 @@ El desarrollo In-House presenta ventajas importantes en ajuste funcional y flexi
 
 La adquisición de un sistema comercial no implica seleccionar inmediatamente un producto determinado. La solución definitiva deberá ser evaluada de acuerdo con los requerimientos Critical definidos para LogiTech, sus posibilidades de integración, condiciones de soporte y costo total de propiedad. 
 
+**4. Análisis de Impacto en el Ciclo de Vida del Software (ISO/IEC 25010 & ISO 9001) **
+
+**A. Estrategia de Mantenimiento **
+
+**Escala de prioridades**
+
+**Critica**
+Criterio: Sistema totalmente caído o funcionalidad principal bloqueada sin alternativa manual. 
+
+Ejemplo: Incapacidad total de descontar stock desde las tablets de Bodega o caída del servidor de base de datos. 
+
+
+**Alta**
+Criterio: Funcionalidad clave fallando, pero existe un procedimiento alternativo temporal.
+
+Ejemplo: El módulo de ventas no genera el PDF de cotización, pero permite ver el resumen en pantalla.  
+
+**Media/Baja**
+Criterio:Fallas de formato, errores tipográficos o defectos estéticos menores en la interfaz (UI). 
+
+Ejemplo: Error de alineación en un botón del Dashboard Gerencial o etiqueta mal escrita en reporte. 
+
+**Mantenimiento Correctivo: **
+ 
+
+**Detección y reporte:** Captura automática de excepciones o reporte directo del usuario mediante tiques. 
+
+**Asignación:** Asignar nivel de severidad por el administrador o encargado. 
+
+**Recolección:** Recolectar información para encontrar la falla y reproducir diferentes soluciones. 
+
+**Despliegue:** Aplicación del parche de código, ejecución de pruebas y despliegue en producción. 
+
+**Mantenimiento Adaptativo:**
+
+**Normas tributarias y fiscal:** 
+
+Actualizaciones en la integración con el Servicio de Impuestos Internos (SII) o entidades reguladoras para la emisión de guías de despacho o facturación 
+
+**Plataformas hardware y operativas: **
+
+Actualización de módulos obsoletos y sistemas descontinuados. 
+
+**Infraestructura (Base de datos o servidores):** 
+
+Migración de versión mayor en la base de datos. 
+
+Parches de seguridad a nivel de sistema operativo o servidor web. 
+
+**Procedimiento de ejecución:** 
+
+Planificación Semestral: Evaluación de la hoja de ruta tecnológica y legal dos veces al año. 
+
+Ventanas de Mantenimiento: Los despliegues adaptativos se realizarán fuera del horario de alta transaccionalidad de LogiTech (ej. domingos de 02:00 a 05:00 AM). 
+
+**Mantenimiento Evolutivo:**  
+
+**Escalabilidad Analítica:** El Dashboard inicial  evolucionará para incorporar analítica predictiva. 
+
+Algoritmos de Proyección de Demanda: Calcular cuándo se agotará un SKU basándose en el historial de ventas para sugerir compras a proveedores. 
+
+**Análisis de Margen por Cliente/Producto:** Visualización en tiempo real de cuáles productos B2B generan mayor rentabilidad y qué clientes tienen mayor morosidad. 
+
+**Alertas Personalizadas:** Notificaciones push/email automáticas para la gerencia cuando un KPI crítico (ej. 
+10%
+10
+%
+ 
+ de órdenes atrasadas) entre en zona roja. 
+
+**B. Vulnerabilidad y Dependencia (Vendor Lock-in) ** 
+
+La adquisición de un sistema comercial genera dependencia tecnológica respecto del proveedor en aspectos como licenciamiento, soporte, actualizaciones, continuidad del producto e integraciones. 
+
+Para controlar esta dependencia se establecen los siguientes requisitos: 
+
+Acceso y exportación de los datos pertenecientes a LogiTech. 
+
+Documentación de las interfaces e integraciones utilizadas. 
+
+Acuerdo de Nivel de Servicio para soporte técnico. 
+
+Mecanismos de respaldo y recuperación de información. 
+
+Condiciones de continuidad del servicio. 
+
+Condiciones de salida y migración en caso de reemplazo del proveedor. 
+
+Estas medidas reducen el impacto asociado a cambios en las condiciones comerciales, interrupciones del servicio o sustitución futura de la plataforma. 
+
+**C. Gestión de Calidad y Calificación de Proveedores (ISO 9001)**  
+
+La norma ISO 9001 la utilizamos como marco de control de calidad para asegurar que la solución adquirida y los servicios entregados por el proveedor cumplan con los requisitos definidos por LogiTech. Su aplicación nos permite establecer criterios de evaluación, verificar los entregables y mantener un registro de los resultados obtenidos durante el proceso de aceptación. 
+
+Bajo este control de calidad, ningún módulo o entregable se considera aceptado sin verificar previamente su cumplimiento mediante Pruebas de Aceptación de Usuario (UAT) y criterios de aceptación definidos para el sistema. 
+
+LogiTech mantendrá control sobre la selección, evaluación y seguimiento del proveedor durante todo el ciclo de vida de la solución. 
+
+Selección del proveedor 
+
+La evaluación debe considerar: 
+
+Cumplimiento del 100 % de los requerimientos Critical. 
+
+Compatibilidad con la arquitectura Web/Cloud. 
+
+Cumplimiento de los requerimientos de seguridad y auditoría. 
+
+Capacidad de integración. 
+
+Condiciones de soporte. 
+
+Acuerdo de Nivel de Servicio. 
+
+Capacidad de migración de los datos existentes. 
+
+Continuidad y actualización del producto. 
+
+Inspección y aceptación 
+
+Antes de la puesta en producción, la solución debe superar pruebas de aceptación que verifiquen el cumplimiento de los requerimientos definidos. 
+
+Las pruebas deben incluir: 
+
+Validación de disponibilidad de stock. 
+
+Validación del límite de crédito. 
+
+Generación de Orden de Venta. 
+
+Reserva de stock. 
+
+Picking mediante escaneo. 
+
+Actualización del inventario. 
+
+Gestión del despacho. 
+
+Control de acceso mediante roles. 
+
+Registro de auditoría de movimientos de stock. 
+
+Integridad de los datos migrados. 
+
+La solución se considera aceptada únicamente después de verificar el cumplimiento de los requisitos establecidos. 
+
+Seguimiento del proveedor 
+
+Durante la operación del sistema se mantendrá registro del desempeño del proveedor, considerando: 
+
+Cumplimiento de los niveles de servicio contratados. 
+
+Tiempo de respuesta ante incidentes. 
+
+Resolución de fallas. 
+
+Disponibilidad del servicio. 
+
+Entrega de actualizaciones. 
+
+Cumplimiento de las condiciones contractuales. 
+
+La evaluación periódica permite verificar que el proveedor mantenga la capacidad técnica y operativa necesaria para dar continuidad a la solución. 
