@@ -1,15 +1,19 @@
 Documento Técnico de Arquitectura y Estrategia de Diseño — LogiTech Solutions S.A.
+
 Herramientas transversales del proyecto
 Para la gestión, documentación y modelado del proyecto se utilizarán herramientas estándar de la industria, de acuerdo con los requerimientos establecidos para el desarrollo del proyecto integrador.
 Gestión del proyecto 
+
 Herramienta utilizada: Trello.
 Se utiliza para organizar y controlar las actividades del proyecto, permitiendo distribuir tareas entre los integrantes del equipo y mantener seguimiento sobre su estado de avance.
 Su uso nos permite tener una mejor gestión de las actividades desarrolladas durante las distintas fases del proyecto.
 Documentación técnica 
+
 Herramienta utilizada: GitHub Wiki.
 Se utiliza como plataforma de documentación técnica del proyecto, permitiendo registrar de forma colaborativa los análisis, avances y resultados obtenidos durante cada fase.
 Su utilización permite mantener la documentación centralizada y actualizarla de manera incremental conforme avance el proyecto.
 Modelado y arquitectura 
+
 Herramienta utilizada: Draw.io.
 Se utiliza para la elaboración de los diagramas y modelos técnicos requeridos durante el desarrollo del proyecto.
 Los modelos realizados mediante esta herramienta serán incorporados a la documentación técnica.
@@ -28,15 +32,12 @@ El crecimiento de la empresa ha evidenciado limitaciones importantes en este mod
 •	Demoras en los procesos de bodega debido al uso de guías impresas y búsqueda manual de productos.
 •	Ausencia de reportes en tiempo real para apoyar la toma de decisiones.
 Estas condiciones generan la necesidad de modernizar los procesos actuales mediante una solución integrada y de establecer una estrategia de diseño que permita validar tempranamente las funcionalidades antes de avanzar hacia su implementación definitiva.
+
 1.2 Estrategia seleccionada — Desarrollo Rápido de Aplicaciones (RAD)
 Estrategia seleccionada: Desarrollo Rápido de Aplicaciones (RAD).
 RAD fue seleccionada debido a su orientación hacia ciclos de desarrollo cortos, construcción de prototipos y participación frecuente de los usuarios durante el proceso de validación.
 Estas características presentan una relación directa con el contexto de LogiTech, debido a que la empresa requiere modernizar procesos operacionales críticos y comprobar progresivamente que la solución propuesta responda a las necesidades de Bodega, Ventas y Gerencia.
 La utilización de RAD permite detectar problemas durante las primeras etapas, incorporar observaciones de los usuarios y realizar ajustes antes de que una funcionalidad sea considerada definitiva.
-
-
-
-
 
 
 2. Argumentación técnica
@@ -48,10 +49,10 @@ La estrategia considera cinco etapas principales:
 4.	Generación de aplicaciones.
 5.	Pruebas y rotación.
 Esta estructura resulta compatible con las necesidades técnicas de LogiTech debido a que permite representar inicialmente los procesos actuales y posteriormente validar su funcionamiento mediante prototipos.
-Uno de los procesos críticos corresponde a la Gestión de Ventas. El sistema deberá verificar automáticamente la disponibilidad de stock y el límite de crédito del cliente antes de aprobar una operación. Una vez aprobada deberá generar una Orden de Venta, reservar el stock correspondiente e informar a Bodega.
-Mediante RAD, este proceso puede ser desarrollado y validado de manera incremental, permitiendo que los Ejecutivos de Ventas comprueben tempranamente si el flujo propuesto responde adecuadamente a su operación diaria.
+Uno de los procesos críticos corresponde a la Gestión de Ventas. El sistema deberá verificar automáticamente la disponibilidad de stock y el límite de crédito del cliente antes de aprobar una operación. Una vez aprobada deberá generar una Orden de Venta, reservar el stock correspondiente e informar a Bodega.Mediante RAD, este proceso puede ser desarrollado y validado de manera incremental, permitiendo que los Ejecutivos de Ventas comprueben tempranamente si el flujo propuesto responde adecuadamente a su operación diaria.
 El mismo principio puede aplicarse al proceso de preparación y despacho. Los Operarios de Bodega deberán visualizar las órdenes pendientes, realizar el picking mediante escaneo de productos, actualizar el estado del inventario y generar la información necesaria para el despacho.
 La construcción de prototipos permite validar estas operaciones antes de realizar una implementación definitiva, reduciendo el riesgo de detectar errores funcionales en etapas avanzadas del proyecto.
+
 Otro aspecto relevante corresponde a las diferencias existentes entre los perfiles de usuario. Bodega utiliza tablets y lectores de códigos de barras, Ventas trabaja principalmente desde computadores de escritorio y Gerencia requiere acceso mediante laptop y smartphone.
 RAD nos permite evaluar de manera progresiva las necesidades de cada perfil y realizar ajustes a partir de la retroalimentación obtenida durante las pruebas.
 Por lo tanto, la estrategia seleccionada presenta compatibilidad con dos necesidades centrales del proyecto: iteración rápida y creación de prototipos funcionales para validación temprana.
@@ -74,18 +75,21 @@ Como requisito organizacional, la estrategia requiere disponibilidad periódica 
 
 4. Matriz de riesgos inicial
 La selección de RAD permite reducir riesgos asociados principalmente a errores detectados tardíamente, deficiencias de diseño inicial y falta de participación de los usuarios.
+
 R-01. Inicio del desarrollo sin una base de diseño suficiente
 Error: Se comenzar la construcción sin establecer previamente una base adecuada de diseño.
 Probabilidad: Alta.
 Impacto: Alto.
 Consecuencia: desarrollo de funcionalidades que no representen correctamente los procesos y requerimientos de LogiTech, generando modificaciones posteriores y posibles retrasos.
 Mitigación mediante RAD: realizar inicialmente el modelado de negocios, datos y procesos antes de avanzar hacia la generación de aplicaciones. Los resultados obtenidos son validados progresivamente antes de continuar con nuevas iteraciones.
+
 R-02. Detección tardía de errores de calidad
 Error: Descuidar la calidad durante las primeras etapas y detectar los problemas cuando el costo de modificación es mayor.
 Probabilidad: Alta.
 Impacto: Alto.
 Consecuencia: correcciones significativas durante etapas avanzadas del proyecto, afectando los tiempos de entrega y aumentando el esfuerzo requerido.
 Mitigación mediante RAD: evaluar y probar los prototipos durante cada iteración, permitiendo detectar problemas antes de avanzar hacia etapas posteriores.
+
 R-03. Desarrollo sin participación suficiente de los usuarios
 Error: Desarrollar una solución sin validar periódicamente si responde a las necesidades reales de quienes utilizarán el sistema.
 Probabilidad: Media.
