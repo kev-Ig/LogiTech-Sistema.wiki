@@ -1,29 +1,29 @@
-Documento Técnico de Arquitectura y Estrategia de Diseño — LogiTech Solutions S.A.
+**Documento Técnico de Arquitectura y Estrategia de Diseño — LogiTech Solutions S.A.****
 
 Herramientas transversales del proyecto
 Para la gestión, documentación y modelado del proyecto se utilizarán herramientas estándar de la industria, de acuerdo con los requerimientos establecidos para el desarrollo del proyecto integrador.
 Gestión del proyecto 
 
-Herramienta utilizada: Trello.
+**Herramienta utilizada: Trello.**
 Se utiliza para organizar y controlar las actividades del proyecto, permitiendo distribuir tareas entre los integrantes del equipo y mantener seguimiento sobre su estado de avance.
 Su uso nos permite tener una mejor gestión de las actividades desarrolladas durante las distintas fases del proyecto.
 Documentación técnica 
 
-Herramienta utilizada: GitHub Wiki.
+**Herramienta utilizada: GitHub Wiki.**
 Se utiliza como plataforma de documentación técnica del proyecto, permitiendo registrar de forma colaborativa los análisis, avances y resultados obtenidos durante cada fase.
 Su utilización permite mantener la documentación centralizada y actualizarla de manera incremental conforme avance el proyecto.
 Modelado y arquitectura 
 
-Herramienta utilizada: Draw.io.
+**Herramienta utilizada: Draw.io.**
 Se utiliza para la elaboración de los diagramas y modelos técnicos requeridos durante el desarrollo del proyecto.
 Los modelos realizados mediante esta herramienta serán incorporados a la documentación técnica.
 
-FASE I. Gobernanza y Estrategia de Diseño
-1. Selección y justificación de la estrategia de diseño
+**FASE I. Gobernanza y Estrategia de Diseño**
+**1. Selección y justificación de la estrategia de diseño**
 Esta fase establece la estrategia de diseño que regirá el desarrollo del proyecto de LogiTech Solutions S.A., considerando las condiciones actuales de la organización y la necesidad de reducir riesgos asociados a retrasos y problemas de calidad.
 Para elegir la estrategia de diseño se tomó en cuenta la situación actual de LogiTech, la necesidad de avanzar y entregar resultados en tiempos reducidos, realizar pruebas durante el desarrollo y considerar constantemente la retroalimentación de los usuarios para ir ajustando la solución según sus necesidades.
 
-1.1 Contexto de LogiTech Solutions S.A.
+**1.1 Contexto de LogiTech Solutions S.A.**
 LogiTech Solutions S.A. es una empresa distribuidora B2B y B2C de insumos tecnológicos que durante el último año experimentó un crecimiento del 300% en sus ventas.
 Actualmente su operación se sostiene principalmente sobre archivos Microsoft Excel independientes utilizados para administrar el inventario, la cartera de clientes y el registro de ventas.
 El crecimiento de la empresa ha evidenciado limitaciones importantes en este modelo de trabajo entre las cuales se identifican:
@@ -33,14 +33,14 @@ El crecimiento de la empresa ha evidenciado limitaciones importantes en este mod
 •	Ausencia de reportes en tiempo real para apoyar la toma de decisiones.
 Estas condiciones generan la necesidad de modernizar los procesos actuales mediante una solución integrada y de establecer una estrategia de diseño que permita validar tempranamente las funcionalidades antes de avanzar hacia su implementación definitiva.
 
-1.2 Estrategia seleccionada — Desarrollo Rápido de Aplicaciones (RAD)
+**1.2 Estrategia seleccionada — Desarrollo Rápido de Aplicaciones (RAD)**
 Estrategia seleccionada: Desarrollo Rápido de Aplicaciones (RAD).
 RAD fue seleccionada debido a su orientación hacia ciclos de desarrollo cortos, construcción de prototipos y participación frecuente de los usuarios durante el proceso de validación.
 Estas características presentan una relación directa con el contexto de LogiTech, debido a que la empresa requiere modernizar procesos operacionales críticos y comprobar progresivamente que la solución propuesta responda a las necesidades de Bodega, Ventas y Gerencia.
 La utilización de RAD permite detectar problemas durante las primeras etapas, incorporar observaciones de los usuarios y realizar ajustes antes de que una funcionalidad sea considerada definitiva.
 
 
-2. Argumentación técnica
+**2. Argumentación técnica**
 El Desarrollo Rápido de Aplicaciones se caracteriza por utilizar un proceso iterativo basado en la construcción y evaluación progresiva de prototipos.
 La estrategia considera cinco etapas principales:
 1.	Modelado de negocios.
@@ -57,7 +57,7 @@ Otro aspecto relevante corresponde a las diferencias existentes entre los perfil
 RAD nos permite evaluar de manera progresiva las necesidades de cada perfil y realizar ajustes a partir de la retroalimentación obtenida durante las pruebas.
 Por lo tanto, la estrategia seleccionada presenta compatibilidad con dos necesidades centrales del proyecto: iteración rápida y creación de prototipos funcionales para validación temprana.
 
-3. Análisis organizacional
+**3. Análisis organizacional**
 La implementación de RAD requiere participación de los usuarios involucrados en los procesos de LogiTech, ya que la validación de los prototipos constituye una parte fundamental de la estrategia.
 Los principales usuarios considerados en el proyecto corresponden a Operarios de Bodega, Ejecutivos de Ventas y Gerencia General.
 Operarios de Bodega
@@ -73,24 +73,24 @@ Desde el punto de vista de los tiempos de entrega, RAD permite dividir el proyec
 Como requisito organizacional, la estrategia requiere disponibilidad periódica de representantes de las áreas involucradas para participar en las pruebas y entregar retroalimentación sobre los prototipos desarrollados.
 
 
-4. Matriz de riesgos inicial
+**4. Matriz de riesgos inicial**
 La selección de RAD permite reducir riesgos asociados principalmente a errores detectados tardíamente, deficiencias de diseño inicial y falta de participación de los usuarios.
 
-R-01. Inicio del desarrollo sin una base de diseño suficiente
+**R-01. Inicio del desarrollo sin una base de diseño suficiente**
 Error: Se comenzar la construcción sin establecer previamente una base adecuada de diseño.
 Probabilidad: Alta.
 Impacto: Alto.
 Consecuencia: desarrollo de funcionalidades que no representen correctamente los procesos y requerimientos de LogiTech, generando modificaciones posteriores y posibles retrasos.
 Mitigación mediante RAD: realizar inicialmente el modelado de negocios, datos y procesos antes de avanzar hacia la generación de aplicaciones. Los resultados obtenidos son validados progresivamente antes de continuar con nuevas iteraciones.
 
-R-02. Detección tardía de errores de calidad
+**R-02. Detección tardía de errores de calidad**
 Error: Descuidar la calidad durante las primeras etapas y detectar los problemas cuando el costo de modificación es mayor.
 Probabilidad: Alta.
 Impacto: Alto.
 Consecuencia: correcciones significativas durante etapas avanzadas del proyecto, afectando los tiempos de entrega y aumentando el esfuerzo requerido.
 Mitigación mediante RAD: evaluar y probar los prototipos durante cada iteración, permitiendo detectar problemas antes de avanzar hacia etapas posteriores.
 
-R-03. Desarrollo sin participación suficiente de los usuarios
+**R-03. Desarrollo sin participación suficiente de los usuarios**
 Error: Desarrollar una solución sin validar periódicamente si responde a las necesidades reales de quienes utilizarán el sistema.
 Probabilidad: Media.
 Impacto: Alto.
