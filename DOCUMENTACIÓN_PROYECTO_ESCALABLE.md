@@ -1,4 +1,4 @@
-**Documento Técnico de Arquitectura y Estrategia de Diseño — LogiTech Solutions S.A.****
+**Documento Técnico de Arquitectura y Estrategia de Diseño — LogiTech Solutions S.A.**
 
 Herramientas transversales del proyecto
 Para la gestión, documentación y modelado del proyecto se utilizarán herramientas estándar de la industria, de acuerdo con los requerimientos establecidos para el desarrollo del proyecto integrador.
@@ -529,48 +529,237 @@ Capacidad de migración de los datos existentes.
 
 Continuidad y actualización del producto. 
 
-Inspección y aceptación 
+**Inspección y aceptación**
 
 Antes de la puesta en producción, la solución debe superar pruebas de aceptación que verifiquen el cumplimiento de los requerimientos definidos. 
 
 Las pruebas deben incluir: 
 
-Validación de disponibilidad de stock. 
-
-Validación del límite de crédito. 
-
-Generación de Orden de Venta. 
-
-Reserva de stock. 
-
-Picking mediante escaneo. 
-
-Actualización del inventario. 
-
-Gestión del despacho. 
-
-Control de acceso mediante roles. 
-
-Registro de auditoría de movimientos de stock. 
-
-Integridad de los datos migrados. 
+- Validación de disponibilidad de stock. 
+- Validación del límite de crédito. 
+- Generación de Orden de Venta. 
+- Reserva de stock. 
+- Picking mediante escaneo. 
+- Actualización del inventario. 
+- Gestión del despacho. 
+- Control de acceso mediante roles. 
+- Registro de auditoría de movimientos de stock. 
+- Integridad de los datos migrados. 
 
 La solución se considera aceptada únicamente después de verificar el cumplimiento de los requisitos establecidos. 
 
-Seguimiento del proveedor 
+**Seguimiento del proveedor**
 
 Durante la operación del sistema se mantendrá registro del desempeño del proveedor, considerando: 
 
-Cumplimiento de los niveles de servicio contratados. 
+- Cumplimiento de los niveles de servicio contratados. 
+- Tiempo de respuesta ante incidentes. 
+- Resolución de fallas. 
+- Disponibilidad del servicio. 
+- Entrega de actualizaciones. 
+- Cumplimiento de las condiciones contractuales. 
 
-Tiempo de respuesta ante incidentes. 
+La evaluación periódica permite verificar que el proveedor mantenga la capacidad técnica y operativa necesaria para dar continuidad a la solución.
 
-Resolución de fallas. 
+** FASE III: Arquitectura, Modelado de Datos y Especificaciones Técnicas **
 
-Disponibilidad del servicio. 
+Para la solución propuesta para LogiTech Solutions S.A. se plantea una arquitectura Cliente/Servidor basada en un entorno Web/Cloud y organizada mediante una arquitectura lógica de tres capas: Presentación, Lógica de Negocio y Datos. 
 
-Entrega de actualizaciones. 
+Esta estructura permite separar las interfaces utilizadas por los distintos perfiles de usuario de los procesos internos del sistema y del almacenamiento de la información. De esta manera, cada capa cumple una responsabilidad específica y puede evolucionar sin afectar directamente al resto de la solución.
 
-Cumplimiento de las condiciones contractuales. 
+**Capa de Presentación:** corresponde a las interfaces mediante las cuales interactúan los usuarios. Se consideran interfaces diferenciadas para Operarios de Bodega, Ejecutivos de Ventas y Gerencia General, adaptadas a los dispositivos y tareas correspondientes a cada perfil. 
 
-La evaluación periódica permite verificar que el proveedor mantenga la capacidad técnica y operativa necesaria para dar continuidad a la solución. 
+**Capa de Lógica de Negocio:** concentra los principales procesos y reglas operacionales de LogiTech, incluyendo gestión de ventas, validación de stock, validación del límite de crédito, generación de órdenes de venta, reserva de inventario, picking, despacho y facturación. 
+
+**Capa de Datos:** corresponde al sistema de almacenamiento centralizado mediante un motor de base de datos relacional (RDBMS), encargado de administrar información de clientes, productos, inventario, ventas, órdenes y demás registros necesarios para la operación. 
+
+La comunicación entre estas capas permite que una acción realizada desde las interfaces de usuario sea procesada por las reglas de negocio correspondientes y posteriormente consulte o actualice la información almacenada en la base de datos. 
+
+**Relación entre las capas**
+
+Las tres capas se comunican de manera secuencial para ejecutar las operaciones del sistema. La Capa de Presentación recibe las acciones realizadas por los usuarios de Bodega, Ventas y Gerencia y las envía a la Capa de Lógica de Negocio, donde se aplican las reglas y validaciones correspondientes. Cuando una operación requiere consultar o modificar información, la lógica accede a la Capa de Datos, donde se encuentra la base de datos centralizada. Posteriormente, el resultado de la operación retorna hacia la Capa de Presentación para ser mostrado al usuario. Por ejemplo, al generar una venta, el sistema recibe la solicitud desde la interfaz de Ventas, valida el stock y el límite de crédito en la lógica de negocio, consulta los datos necesarios en la base de datos y finalmente informa si la Orden de Venta puede ser aprobada.
+
+**Figura 1. Arquitectura lógica propuesta para LogiTech Solutions S.A.**
+[DRAW.IO - Arquitectura Lógica](https://drive.google.com/file/d/1vQ04kLaO_hUTE4bAZMDEnC9KGTOv_i5q/view?usp=sharing)
+
+**6. Auditoría Legada e Identificación de Entidades Candidatas**
+
+Se realizó una revisión preliminar del archivo adjunto _LogiTech_Legacy_Enterprise_Data_2026.xlsx_, el cual contiene información relacionada con productos, clientes, ventas históricas y órdenes de compra. El análisis permitió identificar problemas de estructura, consistencia y redundancia que deben ser corregidos durante la transición hacia una base de datos relacional. 
+
+A partir de los datos existentes se identificaron las principales entidades candidatas del nuevo sistema y las relaciones necesarias para evitar duplicidad de información y mantener la integridad de los datos.
+
+**6.1 Entidades candidatas principales**
+
+A partir de las cuatro hojas presentes en el documento Excel se identifican preliminarmente las siguientes entidades: 
+
+**CLIENTE:** almacenará los antecedentes comerciales y de contacto de cada cliente, incluyendo RUT, razón social, crédito autorizado, deuda y estado de cuenta. 
+
+**PRODUCTO:** representará el catálogo de productos identificado mediante un SKU único e incluirá descripción, categoría, precio, costo y estado. 
+
+**BODEGA:** permitirá identificar de manera única las distintas ubicaciones desde las cuales se administra y despacha inventario. 
+
+**INVENTARIO_BODEGA:** permitirá registrar la cantidad disponible de cada producto en cada bodega, evitando almacenar múltiples cantidades dentro de un mismo campo. 
+
+**DOCUMENTO_VENTA:** contendrá los antecedentes generales de cada operación de venta, tales como folio, fecha, cliente, ejecutivo responsable y estado. 
+
+**DETALLE_VENTA:** almacenará los productos incluidos en cada documento de venta, junto con su cantidad, descuento y monto correspondiente. 
+
+**EMPLEADO/EJECUTIVO:** permitirá registrar de forma independiente a los trabajadores responsables de las operaciones de venta. 
+
+**PROVEEDOR:** almacenará los antecedentes de las empresas proveedoras de productos. 
+
+**ORDEN_COMPRA:** representará las solicitudes de compra realizadas a los proveedores, incluyendo fecha, estado, proveedor y bodega de destino. 
+
+**DETALLE_ORDEN_COMPRA:** permitirá registrar los productos y cantidades asociados a cada orden de compra. 
+
+Esta separación busca reemplazar la estructura actual basada en información repetida o combinada dentro de las hojas de cálculo por entidades independientes relacionadas mediante identificadores.
+
+**6.2 Problemas identificados en los datos legados**
+
+La inspección del archivo _LogiTech_Legacy_Enterprise_Data_2026.xlsx_ permitió identificar diferentes problemas relacionados con la normalización, consistencia e integridad de los datos. Estos hallazgos evidencian la necesidad de migrar la información hacia un modelo relacional estructurado, aplicando restricciones que permitan reducir la redundancia, estandarizar los datos y mantener relaciones válidas entre las distintas entidades.
+
+**Problema 1 — Stock de múltiples bodegas almacenado en una sola celda **
+
+El campo _Stock_Distribuido_Texto_ almacena en una misma celda las existencias correspondientes a diferentes bodegas, impidiendo tratar cada ubicación y cantidad como datos independientes. 
+
+_Evidencia:_ Central: 45 | Norte: 10 | Sur: 0.
+
+**Problema 2 — Múltiples datos de contacto en una misma celda **
+
+Algunos clientes poseen varios teléfonos o correos electrónicos almacenados dentro de un único campo, lo que dificulta su tratamiento individual y vulnera el principio de atomicidad de los datos. 
+
+_Evidencia:_ Juan Perez: +56912345678 / 22334455 y contacto@techstore.cl pagos@techstore.cl.
+
+**Problema 3 — Formatos inconsistentes para los precios **
+
+Los precios de los productos se encuentran registrados utilizando distintos formatos, mezclando símbolos monetarios, texto y valores numéricos. 
+
+_Evidencia:_ existen valores como $ 120.000 CLP, 45000, $42.000 y 25000 CLP.
+
+**Problema 4 — Formatos inconsistentes en el RUT de los clientes**
+
+Los identificadores de clientes no siguen un formato único, encontrándose RUT con puntos, sin puntos e incluso registros sin un RUT válido. Esto dificulta utilizar este dato como identificador único del cliente. 
+
+_Evidencia:_ 76123456-7, 77.987.654-3, 761234567 y Sin RUT.
+
+**Problema 5 — Ventas asociadas a clientes inexistentes**
+
+El histórico de ventas contiene operaciones asociadas a identificadores que no se encuentran registrados en la cartera de clientes. Esto evidencia la ausencia de controles de integridad referencial. 
+
+_Evidencia:_ existen ventas asociadas al RUT 99.999.999-9, el cual no se encuentra registrado en CARTERA_CLIENTES.
+
+**Problema 6 — Ventas asociadas a productos inexistentes**
+
+Se identificaron ventas que hacen referencia a códigos de productos que no existen dentro del maestro oficial de productos. 
+
+_Evidencia:_ el histórico registra el código SKU-DESCONOCIDO-99, que no se encuentra registrado en MAESTRO_PRODUCTOS.
+
+**Problema 7 — Fechas almacenadas con formatos diferentes**
+
+Las fechas de las operaciones no mantienen una representación uniforme, lo que puede provocar dificultades durante su procesamiento, búsqueda y ordenamiento. 
+
+_Evidencia:_ se utilizan formatos como 2026-07-01, 02/07/2026 y 05-Jul-2026.
+
+**Problema 8 — Ejecutivo y canal de venta combinados**
+
+El campo destinado al ejecutivo contiene en algunos registros tanto el nombre del trabajador como el canal de atención, mientras que en otros solamente registra su nombre. 
+
+_Evidencia:_ Ana Torres (Ventas B2B) y Ana Torres corresponden al mismo ejecutivo, pero se encuentran representados de forma diferente.
+
+**Problema 9 — Datos del proveedor combinados en un mismo atributo**
+
+Los datos del proveedor presentan diferentes estructuras, almacenando en algunos casos su nombre junto con el RUT y en otros únicamente su razón social. 
+
+_Evidencia:_ TechData Chile SpA (RUT: 76.888.999-1) y TechData Chile SpA.
+
+**Problema 10 — Existencias negativas de inventario**
+
+Se identifican valores negativos de stock dentro del maestro de productos, lo que evidencia la falta de reglas de validación sobre las cantidades registradas. 
+
+_Evidencia:_ para el producto LOGI-003 se registra Central: -4 | Norte: 20 | Sur: 15.
+
+Los problemas identificados deberán ser considerados durante el diseño del nuevo modelo de datos. La utilización de claves primarias y foráneas, restricciones Unique y Not Null, tipos de datos definidos y reglas de validación permitirá mejorar la consistencia e integridad de la información almacenada. 
+
+**6.3 Relaciones preliminares entre entidades**
+
+A partir de las entidades identificadas se establecen preliminarmente las siguientes relaciones para el futuro modelo de datos: 
+
+- **CLIENTE 1:N DOCUMENTO_VENTA:** Un cliente puede tener múltiples documentos de venta. 
+- **EMPLEADO/EJECUTIVO 1:N DOCUMENTO_VENTA:** Un ejecutivo puede gestionar múltiples ventas. 
+- **DOCUMENTO_VENTA 1:N DETALLE_VENTA:** Una venta puede contener uno o varios productos. 
+- **PRODUCTO 1:N DETALLE_VENTA:** Un producto puede aparecer en diferentes ventas. 
+- **PROVEEDOR 1:N ORDEN_COMPRA:** Un proveedor puede recibir múltiples órdenes de compra. 
+- **BODEGA 1:N ORDEN_COMPRA:** Una bodega puede recibir múltiples órdenes de compra. 
+- **ORDEN_COMPRA 1:N DETALLE_ORDEN_COMPRA:** Una orden puede contener uno o varios productos. 
+- **PRODUCTO 1:N DETALLE_ORDEN_COMPRA:** Un producto puede aparecer en diferentes órdenes de compra.
+
+También se identifican relaciones N:M (muchos a muchos) que deberán resolverse mediante entidades intermedias. La relación entre **PRODUCTO** y **BODEGA **será gestionada mediante **INVENTARIO_BODEGA**, permitiendo registrar el stock de cada producto en cada ubicación. De manera similar, **DETALLE_VENTA** permitirá relacionar ventas con productos y **DETALLE_ORDEN_COMPRA** relacionará las órdenes de compra con los productos solicitados.
+
+Estas relaciones servirán como base para la construcción posterior del modelo entidad-relación y del modelo lógico de la base de datos.
+
+**7. Especificaciones Técnicas y Requerimientos No Funcionales (RNF)**
+
+Los requerimientos no funcionales permiten establecer condiciones técnicas y de calidad que deberá cumplir la solución propuesta para LogiTech Solutions S.A. A diferencia de los requerimientos funcionales, estos no describen directamente una operación del negocio, sino las condiciones bajo las cuales el sistema debe funcionar de manera segura, eficiente y adecuada para sus usuarios. 
+
+A partir de las especificaciones entregadas para el proyecto, se consideran los siguientes pilares: **seguridad y control de acceso, rendimiento y concurrencia, y ergonomía y usabilidad.**
+
+**7.1 Seguridad y Control de Acceso**
+
+El acceso al sistema deberá realizarse mediante autenticación de usuarios y un esquema de control basado en roles (RBAC), permitiendo que cada perfil acceda únicamente a las funcionalidades necesarias para cumplir sus tareas. 
+
+Se consideran inicialmente tres roles principales: **Operario de Bodega, Ejecutivo de Ventas y Gerencia General.**
+
+Funcionalidad: Visualizar órdenes pendientes - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
+Funcionalidad: Realizar picking y actualizar inventario - Bodega (SÍ) Ventas (NO) Gerencia (NO)
+Funcionalidad: Registrar y consultar clientes - Bodega (NO) Ventas (SÍ) Gerencia (NO)
+Funcionalidad: Crear cotizaciones y órdenes de venta - Bodega (NO) Ventas (SÍ) Gerencia (NO)
+Funcionalidad: Consultar disponibilidad de stock - Bodega (SÍ) Ventas (SÍ) Gerencia (SÍ)
+Funcionalidad: Consultar límite de crédito - Bodega (NO) Ventas (SÍ) Gerencia (SÍ)
+Funcionalidad: Visualizar dashboard e indicadores - Bodega (NO) Ventas (NO) Gerencia (SÍ)
+Funcionalidad: Exportar reportes a PDF - Bodega (NO) Ventas (NO) Gerencia (SÍ)
+
+La asignación de permisos busca aplicar el principio de acceso según responsabilidad, evitando que un usuario pueda ejecutar operaciones que no corresponden a su función dentro de la organización. 
+
+Además, todo cambio realizado sobre el inventario deberá quedar registrado mediante auditoría, identificando como mínimo al usuario responsable, la acción realizada, la fecha y hora de la operación, el producto y cantidad afectada como el estado de inventario. Esto permitirá mantener trazabilidad sobre las operaciones realizadas y facilitar la detección de errores o modificaciones no autorizadas. 
+
+**7.2 Rendimiento y Concurrencia**
+
+El sistema deberá mantener un nivel de rendimiento adecuado incluso cuando distintos usuarios se encuentren utilizando la plataforma simultáneamente. 
+
+Como parámetros iniciales se establecen los siguientes requisitos: 
+
+- **Tiempo de respuesta:** las consultas y operaciones habituales del sistema deberán responder en un tiempo inferior a 2 segundos, considerando acciones como búsqueda de clientes, consulta de productos, disponibilidad de stock y visualización de órdenes. 
+
+- **Concurrencia:** la solución deberá soportar como mínimo 50 usuarios concurrentes, manteniendo disponibles las operaciones de consulta y evitando bloqueos de lectura. 
+
+- **Consistencia transaccional:** las operaciones que modifiquen información crítica, especialmente inventario, ventas y órdenes, deberán ejecutarse de manera controlada para evitar inconsistencias cuando varios usuarios interactúen simultáneamente con los mismos datos. 
+
+Estos parámetros deberán ser considerados durante la evaluación técnica de la solución comercial y posteriormente validados mediante pruebas de rendimiento antes de su puesta en producción.
+
+**7.3 Ergonomía y Usabilidad**
+
+Las interfaces del sistema deberán adaptarse a las características del dispositivo, entorno de trabajo y tareas realizadas por cada perfil de usuario. 
+
+- **Operario de bodega:** Interfaz para tablet con botones grandes, alto contraste, mínimo ingreso manual y uso de lector de códigos de barras. 
+- **Ejecutivo de ventas:** Interfaz para PC con tablas y grillas, atajos de teclado y acceso rápido a clientes, stock, cotizaciones y órdenes. 
+- **Gerencia general:** Interfaz adaptable a laptop y smartphone, con dashboards, gráficos, KPIs, alertas de stock crítico y exportación a PDF. 
+
+De esta manera, cada perfil contará con una interfaz acorde con sus necesidades operativas, evitando utilizar un mismo diseño para usuarios que realizan tareas y utilizan dispositivos diferentes.
+
+**Anexos y Evidencias del Proyecto **
+
+Como respaldo del trabajo desarrollado durante la primera etapa del proyecto, se incorporan a continuación los accesos a las herramientas utilizadas para la gestión, documentación y modelado de la solución propuesta para LogiTech Solutions S.A. Estos recursos permiten evidenciar el trabajo colaborativo del equipo y mantener trazabilidad sobre los avances realizados.
+
+Gestión del proyecto – Trello: 
+[TRELLO - GESTIÓN DEL PROYECTO LOGITECH](https://trello.com/invite/b/6a7f59e45637e1b51af6b466/ATTI0faa3473216a223b432a31454e37db1cACF59911/logitech-solutions)
+
+Documentación técnica – GitHub Wiki: 
+[GITHUB WIKI - LOGITECH](https://github.com/kev-Ig/LogiTech-Sistema) 
+
+Modelado y arquitectura – Draw.io: 
+[DRAW.IO - LOGITECH](https://drive.google.com/file/d/1vQ04kLaO_hUTE4bAZMDEnC9KGTOv_i5q/view?usp=sharing) 
+
+Documentación – Word: 
+[DOCUMENTACION_PROYECTO_ESCALABLE.docx](https://correoaiep-my.sharepoint.com/:w:/g/personal/uriel_cumana_correoaiep_cl/IQAsT0sDQEHxTosAsZNNtUyhAeDXjlJ6mFFUER4Eg0xOEKM?e=tpzHzG)
+
+Estos recursos serán actualizados progresivamente durante las siguientes etapas del proyecto, permitiendo mantener centralizada la documentación, el seguimiento de actividades y los modelos técnicos desarrollados por el equipo. 
